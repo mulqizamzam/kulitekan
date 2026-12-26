@@ -1,0 +1,39 @@
+{
+  "name": "kulitekan",
+  "version": "0.9.9",
+  "description": "Strip the bloat from your AI context window: 60-85% lower input token replay, zero lost lines, 100% full reasoning.",
+  "license": "MIT",
+  "type": "module",
+  "author": "mulqizamzam",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mulqizamzam/kulitekan.git"
+  },
+  "homepage": "https://github.com/mulqizamzam/kulitekan",
+  "bin": {
+    "kulitekan": "./bin/kulitekan.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "skills",
+    "plugin.json",
+    "gemini-extension.json",
+    ".claude-plugin",
+    "mcp_config.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "ai-agent",
+    "agent-skills",
+    "mcp",
+    "context-window",
+    "prompt-caching",
+    "token-optimization",
+    "claude-code",
+    "cursor",
+    "antigravity",
+    "codex"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "kulitekan",
+  "version": "0.9.9",
+  "description": "Lossless context-window folding, single-version whiteboards, clean-room branching, and cache-TTL-aware token optimization.",
+  "author": {
+    "name": "kulitekan",
+    "url": "https://github.com/mulqizamzam"
+  },
+  "repository": "https://github.com/mulqizamzam/kulitekan",
+  "license": "MIT"
+}

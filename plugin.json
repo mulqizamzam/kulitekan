@@ -1,0 +1,22 @@
+{
+  "name": "kulitekan",
+  "displayName": "KuliTekan",
+  "version": "0.9.9",
+  "description": "Lossless context-window folding, single-version whiteboards, clean-room branching, and prompt-cache-TTL-aware token optimization for AI agents.",
+  "category": "Productivity",
+  "keywords": [
+    "context-window",
+    "token-optimization",
+    "prompt-caching",
+    "mcp",
+    "context-engineering",
+    "kulitekan"
+  ],
+  "author": {
+    "name": "kulitekan",
+    "url": "https://github.com/mulqizamzam"
+  },
+  "homepage": "https://github.com/mulqizamzam/kulitekan",
+  "repository": "https://github.com/mulqizamzam/kulitekan",
+  "license": "MIT"
+}

@@ -1,0 +1,33 @@
+#!/bin/sh
+# kulitekan-auto — run the KuliTekan CLI without relying on an installed
+# console script or a hard-coded interpreter path.
+#
+#   kulitekan-auto fold <file>
+#   kulitekan-auto run -- <command...>
+#   kulitekan-auto stats
+#
+# Resolution order for the interpreter:
+#   1. $KULITEKAN_PYTHON
+#   2. python3 on PATH
+#   3. python on PATH
+# The checkout's src/ is prepended to PYTHONPATH so the wrapper also works
+# from a source tree that was never installed.
+set -eu
+
+repo_root=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
+
+if [ -n "${KULITEKAN_PYTHON:-}" ]; then
+  python=$KULITEKAN_PYTHON
+elif command -v python3 >/dev/null 2>&1; then
+  python=python3
+elif command -v python >/dev/null 2>&1; then
+  python=python
+else
+  echo "kulitekan-auto: no python interpreter found; set KULITEKAN_PYTHON" >&2
+  exit 127
+fi
+
+PYTHONPATH="$repo_root/src${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH
+
+exec "$python" -m kulitekan.cli "$@"

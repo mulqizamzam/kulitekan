@@ -1,0 +1,5 @@
+{
+  "name": "kulitekan",
+  "version": "0.9.9",
+  "description": "Lossless context-window folding and prompt-cache-aware token optimization for Gemini CLI and MCP agents."
+}

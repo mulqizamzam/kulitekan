@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "kulitekan": {
+      "command": "python",
+      "args": [
+        "-m",
+        "kulitekan.cli",
+        "mcp"
+      ]
+    }
+  }
+}
