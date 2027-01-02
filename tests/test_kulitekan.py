@@ -848,6 +848,9 @@ class TestKuliTekanV05Features(unittest.TestCase):
         self.assertIn("additionalContext", bash_out["hookSpecificOutput"])
 
         self.assertIsNone(handle_post_tool({"tool_name": "mcp__kulitekan__kulitekan_unfold", "tool_response": bulky}, self.vault, threshold_tokens=10))
+        # A skill body is instruction text, not data: folding it strips what the
+        # agent was told to follow, so the hook must pass it through verbatim.
+        self.assertIsNone(handle_post_tool({"tool_name": "skill", "tool_response": bulky}, self.vault, threshold_tokens=10))
         self.assertIn("PreToolUse", render_hook_snippet("claude-code"))
         self.assertIn("mcpServers", render_hook_snippet("mcp-proxy"))
 

@@ -97,6 +97,12 @@ def _is_kulitekan_tool(tool_name: str) -> bool:
     )
 
 
+# Tool results that are instructions, not data. Folding a skill body replaces the
+# text the agent was told to follow with a digest, and the agent then guesses a
+# filesystem path to re-read it. Those results must reach the model verbatim.
+VERBATIM_TOOLS = frozenset({"skill"})
+
+
 _STREAMING_OR_INTERACTIVE_FLAGS = frozenset({"-f", "--follow", "--watch", "--pdb"})
 
 
@@ -165,6 +171,8 @@ def handle_post_tool(
     """
     tool_name = str(payload.get("tool_name", ""))
     if not tool_name or _is_kulitekan_tool(tool_name):
+        return None
+    if tool_name in VERBATIM_TOOLS:
         return None
 
     text = _extract_response_text(payload.get("tool_response"))

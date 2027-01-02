@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Hooks never fold a `skill` result.** `handle_post_tool` now passes the `skill` tool through verbatim (`VERBATIM_TOOLS`). A skill body is instruction text: replacing it with a digest strips the text the agent was told to follow, and the agent then guesses a filesystem path to re-read it (an observable sandbox-denial loop).
 - **Modern-only MCP server.** `kulitekan mcp` now serves the stateless MCP 2026-07-28 protocol exclusively: per-request `io.modelcontextprotocol/protocolVersion` + `clientCapabilities` validation via `tools/list` and `tools/call`, `server/discover` for capability discovery, and `-32602` for any `initialize` call. Legacy protocol revisions and the Streamable HTTP transport (`mcp_http.py`) have been removed; only stdio remains as the transport.
 - **Removed `api_proxy`, `audit`, and `mcp_http` modules.** The HTTP API proxy, offline transcript auditor, and Streamable HTTP transport have been deleted. The stdio MCP folding proxy (`proxy.py`), Claude Code hooks (`hooks.py`), CLI, and all vault primitives are unchanged.
 - **Vault class split into mixin modules.** `KuliTekanVault` is now composed via multiple inheritance from four concern-separated mixins: `_FoldMixin` (`_fold_core.py`), `_BoardMixin` (`board.py`), `_BranchMixin` (`branch.py`), and `_TelemetryMixin` (`telemetry.py`). Shared constants, `FoldResult`, and text helpers moved to `_constants.py`. All public names remain importable from `kulitekan.vault`; behaviour is byte-parity verified.
